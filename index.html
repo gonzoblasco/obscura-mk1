@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OBSCURA MK I — Light, remembered.</title>
+<meta name="description" content="OBSCURA MK I. A mythic mechanical camera. 214 parts. Light, remembered.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ───────────────────────── loader ───────────────────────── -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader__mark">OBSCURA</div>
+  <div class="loader__track"><div class="loader__bar" id="loaderBar"></div></div>
+  <div class="loader__meta">
+    <span class="loader__label">Preparing the instrument</span>
+    <span class="loader__pct" id="loaderPct">0</span>
+  </div>
+</div>
+
+<!-- ───────────────────────── fixed canvas ───────────────────────── -->
+<div class="stage" aria-hidden="true">
+  <canvas id="canvas"></canvas>
+  <div class="stage__vignette"></div>
+  <div class="stage__shade" id="shade"></div>
+  <div class="stage__grain"></div>
+</div>
+
+<!-- ───────────────────────── nav ───────────────────────── -->
+<header class="topbar">
+  <a class="topbar__wordmark" href="#hero">OBSCURA</a>
+  <div class="topbar__right">
+    <span class="topbar__overline">MK I</span>
+    <button class="topbar__cta" type="button" data-scroll-to="#cta">Request</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ═══════════ 1 · HERO ═══════════ -->
+  <section class="chapter chapter--hero" id="hero" data-seq="orbit">
+    <div class="chapter__stage">
+      <div class="hero__wash"></div>
+      <div class="hero__copy">
+        <p class="overline hero__overline">The MK I.&nbsp; Light, remembered.</p>
+        <h1 class="hero__title" id="heroTitle">
+          <span class="hero__letters" aria-label="OBSCURA">OBSCURA</span>
+        </h1>
+        <p class="hero__sub" id="heroSub">A mechanical instrument of memory.<br>Two hundred and fourteen parts, remembered into light.</p>
+      </div>
+      <div class="scroll-hint" id="scrollHint">
+        <span>Scroll</span>
+        <span class="scroll-hint__line"></span>
+      </div>
+    </div>
+    <video class="chapter__video" src="mp4/orbit.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  </section>
+
+  <!-- ═══════════ 2 · MANIFESTO ═══════════ -->
+  <section class="chapter chapter--manifesto" id="manifesto">
+    <div class="chapter__stage">
+      <p class="overline manifesto__label">Manifesto</p>
+      <div class="manifesto">
+        <p class="manifesto__line reveal" data-step="0">Light does not stay.</p>
+        <p class="manifesto__line reveal" data-step="1">It only leaves a trace&nbsp;—</p>
+        <p class="manifesto__line reveal" data-step="2">a silver grain, a held breath,</p>
+        <p class="manifesto__line reveal" data-step="3">the shape of a room at 4&nbsp;a.m.</p>
+        <p class="manifesto__line manifesto__line--brass reveal" data-step="4">We built a machine to keep&nbsp;it.</p>
+      </div>
+      <p class="manifesto__foot reveal" data-step="5">No screen. No battery. No forgiveness for the careless.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════ 3 · THE EXPLOSION ═══════════ -->
+  <section class="chapter chapter--explode" id="explosion" data-seq="explode">
+    <div class="chapter__stage">
+      <div class="callouts" aria-hidden="true">
+        <div class="callout callout--a" data-callout="0">
+          <span class="callout__line"></span>
+          <span class="callout__text"><b>Element I</b>9 glass lenses</span>
+        </div>
+        <div class="callout callout--b" data-callout="1">
+          <span class="callout__line"></span>
+          <span class="callout__text"><b>Iris</b>12 blades</span>
+        </div>
+        <div class="callout callout--c" data-callout="2">
+          <span class="callout__line"></span>
+          <span class="callout__text"><b>Prism</b>Full spectrum</span>
+        </div>
+        <div class="callout callout--d" data-callout="3">
+          <span class="callout__line"></span>
+          <span class="callout__text"><b>Total</b>214 parts</span>
+        </div>
+      </div>
+      <div class="explode__caption">
+        <p class="overline">II — The explosion</p>
+        <h2 class="display display--sm">Nothing is hidden.</h2>
+      </div>
+      <div class="spectral" id="spectral" aria-hidden="true">
+        <div class="spectral__core"></div>
+      </div>
+    </div>
+    <video class="chapter__video" src="mp4/explode.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  </section>
+
+  <!-- ═══════════ 4 · REASSEMBLY ═══════════ -->
+  <section class="chapter chapter--reassembly" id="reassembly" data-seq="explode" data-reverse="true">
+    <div class="chapter__stage">
+      <div class="reassembly__copy">
+        <p class="overline reassembly__overline">III — Reassembly</p>
+        <h2 class="display reassembly__line" id="reassemblyLine">Every part, remembered.</h2>
+      </div>
+    </div>
+    <video class="chapter__video" src="mp4/explode.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  </section>
+
+  <!-- ═══════════ 5 · MACRO ═══════════ -->
+  <section class="chapter chapter--macro" id="macro" data-seq="macro">
+    <div class="chapter__stage">
+      <div class="macro__copy">
+        <p class="overline">IV — The instrument</p>
+        <p class="macro__note">Engraved by hand. Knurled to the tenth of a millimetre.<br>Brass that darkens where your thumb rests.</p>
+      </div>
+      <p class="macro__engrave" id="macroEngrave">OBSCURA</p>
+    </div>
+    <video class="chapter__video" src="mp4/macro.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+  </section>
+
+  <!-- ═══════════ 6 · SPECS ═══════════ -->
+  <section class="chapter chapter--specs" id="specs">
+    <div class="chapter__stage">
+      <p class="overline reveal">Specification</p>
+      <h2 class="display display--sm specs__title reveal">Built to outlive its owner.</h2>
+      <dl class="specs">
+        <div class="specs__row"><dt>Format</dt><dd>6 × 7 medium format</dd></div>
+        <div class="specs__row"><dt>Body</dt><dd>Matte black brass, 1.4 kg</dd></div>
+        <div class="specs__row"><dt>Lens</dt><dd>80 mm f/2.8, nine elements</dd></div>
+        <div class="specs__row"><dt>Aperture</dt><dd>f/2.8 — f/22, twelve blades</dd></div>
+        <div class="specs__row"><dt>Shutter</dt><dd>Mechanical leaf, 1 s — 1/500</dd></div>
+        <div class="specs__row"><dt>Viewfinder</dt><dd>Waist-level, ground glass</dd></div>
+        <div class="specs__row"><dt>Parts</dt><dd>214, serviceable by hand</dd></div>
+        <div class="specs__row"><dt>Produced</dt><dd>Ninety units, once</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══════════ 7 · CTA ═══════════ -->
+  <section class="chapter chapter--cta" id="cta">
+    <div class="chapter__stage">
+      <p class="overline reveal">Ninety units. No second run.</p>
+      <h2 class="display cta__title reveal">Request the MK I</h2>
+      <form class="cta__form" id="ctaForm" novalidate>
+        <label class="sr-only" for="email">Email</label>
+        <input class="cta__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="your@address" required>
+        <button class="cta__submit" type="submit"><span>Request</span><span class="cta__arrow">→</span></button>
+      </form>
+      <p class="cta__status" id="ctaStatus" role="status" aria-live="polite"></p>
+      <p class="cta__fine">By requesting you agree to be contacted once, when a unit becomes available.
+        OBSCURA does not sell, share, or export your address. This is a fiction; the camera does not exist.</p>
+      <footer class="footer">
+        <span>OBSCURA — MK I</span>
+        <span>Light, remembered.</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

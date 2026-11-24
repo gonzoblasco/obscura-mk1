@@ -1,0 +1,5 @@
+node_modules/
+assets/test_*.jpg
+assets/verify/
+assets/prev_*.jpg
+__pycache__/
