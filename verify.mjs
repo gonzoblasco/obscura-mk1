@@ -100,6 +100,46 @@ const browser = await chromium.launch();
 
   const vh = 900;
 
+  // 1b — the pinned stage must actually pin.
+  //
+  // This is the check that was missing, and its absence is why a broken build
+  // passed 20/20: frame changes are computed from getBoundingClientRect, so a
+  // stage that scrolls off instead of sticking still reports changing progress
+  // and still "scrubs". The visual result is text sliding away mid-chapter,
+  // which reads as unreadable text. `position: sticky` silently stops working
+  // if ANY ancestor gets overflow or contain, so it needs its own assertion.
+  const pinChecks = [];
+  for (const [sel, frac] of [
+    ["#hero", 0.45],
+    ["#explosion", 0.45],
+    ["#reassembly", 0.45],
+    ["#macro", 0.45],
+  ]) {
+    const st = await page.evaluate(
+      ({ s, f }) => {
+        const el = document.querySelector(s);
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        const span = el.getBoundingClientRect().height - window.innerHeight;
+        return { top, span, y: top + span * f };
+      },
+      { s: sel, f: frac }
+    );
+    await scrollTo(page, st.y);
+    const pinned = await page.evaluate((s) => {
+      const stage = document.querySelector(s + " .chapter__stage");
+      const r = stage.getBoundingClientRect();
+      return { top: Math.round(r.top), pos: getComputedStyle(stage).position };
+    }, sel);
+    pinChecks.push({ sel, ...pinned });
+  }
+  for (const p of pinChecks) {
+    ok(
+      `${p.sel} stage stays pinned`,
+      p.pos === "sticky" && Math.abs(p.top) <= 2,
+      `position=${p.pos} top=${p.top}`
+    );
+  }
+
   // 2 — hero scrubs
   const heroTop = await chapterTop("#hero");
   await scrollTo(page, heroTop);

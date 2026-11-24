@@ -10,9 +10,9 @@
   --brass: #b08d57;
   --brass-lit: #c8a06a;
   --brass-dim: #6d5636;
-  --ink-60: rgba(237, 234, 228, 0.60);
-  --ink-42: rgba(237, 234, 228, 0.42);
-  --ink-24: rgba(237, 234, 228, 0.24);
+  --ink-60: rgba(237, 234, 228, 0.74);
+  --ink-42: rgba(237, 234, 228, 0.62);
+  --ink-48: rgba(237, 234, 228, 0.50);
   --hair: rgba(176, 141, 87, 0.26);
   --hair-soft: rgba(237, 234, 228, 0.10);
 
@@ -32,11 +32,6 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: auto;
-  /* `overflow-x: hidden` on body alone does not clip a document that is wider
-     than the viewport: the root scroller still reports the overflow. `clip` on
-     the root does, and unlike `hidden` it does not create a scroll container
-     that would fight the sticky chapter stages. */
-  overflow-x: clip;
 }
 
 body {
@@ -163,7 +158,9 @@ body.is-locked { overflow: hidden; }
 
 .stage__grain {
   position: absolute;
-  inset: -50%;
+  /* the grain tile is animated by a few percent, so it only needs a small
+     overscan; -50% widened the document by half a viewport on every side */
+  inset: -6%;
   opacity: 0.035;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -212,7 +209,7 @@ body.is-locked { overflow: hidden; }
 }
 
 .topbar__overline {
-  font-size: 0.58rem;
+  font-size: 0.78rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--ink-42);
@@ -225,15 +222,18 @@ body.is-locked { overflow: hidden; }
   border-bottom: 1px solid var(--brass-dim);
   padding: 0 0 0.28em;
   font-family: var(--sans);
-  font-size: 0.58rem;
+  font-size: 0.78rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--brass);
+  /* brass-on-brass measured 2.24:1 where the hero's lit barrel sits under the
+     nav; bone at full weight reads 14:1 on the same pixels and still sits
+     inside the palette */
+  color: var(--bone);
   cursor: pointer;
   transition: color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
 
-.topbar__cta:hover { color: var(--bone); border-color: var(--bone); }
+.topbar__cta:hover { color: var(--brass-lit); border-color: var(--brass-lit); }
 
 /* ────────────────────────────── chapters ────────────────────────────── */
 main { position: relative; z-index: 20; }
@@ -284,7 +284,7 @@ main { position: relative; z-index: 20; }
 /* ────────────────────────────── type ────────────────────────────── */
 .overline {
   margin: 0;
-  font-size: clamp(0.54rem, 0.72vw, 0.64rem);
+  font-size: clamp(0.75rem, 0.82vw, 0.82rem);
   letter-spacing: 0.42em;
   text-transform: uppercase;
   color: var(--brass);
@@ -325,10 +325,10 @@ main { position: relative; z-index: 20; }
 .hero__copy::before {
   content: "";
   position: absolute;
-  inset: -18% -12%;
+  inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse 62% 58% at 50% 50%,
-    rgba(5, 5, 5, 0.82) 0%, rgba(5, 5, 5, 0.55) 46%, transparent 74%);
+  background: radial-gradient(ellipse 92% 84% at 50% 50%,
+    rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.60) 44%, rgba(5, 5, 5, 0) 72%);
   pointer-events: none;
 }
 
@@ -369,8 +369,8 @@ main { position: relative; z-index: 20; }
   display: grid;
   justify-items: center;
   gap: 0.7rem;
-  font-size: 0.54rem;
-  letter-spacing: 0.42em;
+  font-size: 0.75rem;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--ink-42);
   transition: opacity 0.6s var(--ease);
@@ -420,10 +420,10 @@ main { position: relative; z-index: 20; }
 .manifesto::before {
   content: "";
   position: absolute;
-  inset: -22% -80% -30% -34%;
+  inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse 70% 60% at 22% 50%,
-    rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.58) 46%, transparent 78%);
+  background: radial-gradient(ellipse 130% 104% at 30% 50%,
+    rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0.62) 42%, rgba(5, 5, 5, 0) 74%);
   pointer-events: none;
 }
 
@@ -446,7 +446,7 @@ main { position: relative; z-index: 20; }
 .manifesto__foot {
   margin: 0;
   position: relative;
-  font-size: 0.66rem;
+  font-size: 0.82rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--ink-42);
@@ -489,7 +489,7 @@ main { position: relative; z-index: 20; }
 .callout.is-in { opacity: 1; transform: translateY(0); }
 
 .callout__text {
-  font-size: 0.58rem;
+  font-size: 0.78rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--ink-60);
@@ -541,7 +541,7 @@ main { position: relative; z-index: 20; }
   position: absolute;
   top: var(--flare-y);
   left: var(--flare-x);
-  width: clamp(26rem, 52vw, 54rem);
+  width: min(45vw, 34rem);
   height: 1px;
   transform-origin: 0 50%;
   filter: blur(1.2px);
@@ -575,10 +575,10 @@ main { position: relative; z-index: 20; }
 .reassembly__copy::before {
   content: "";
   position: absolute;
-  inset: -16% -14%;
+  inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse 64% 60% at 50% 50%,
-    rgba(5, 5, 5, 0.80) 0%, rgba(5, 5, 5, 0.48) 48%, transparent 76%);
+  background: radial-gradient(ellipse 96% 88% at 50% 50%,
+    rgba(5, 5, 5, 0.86) 0%, rgba(5, 5, 5, 0.52) 46%, rgba(5, 5, 5, 0) 74%);
   pointer-events: none;
 }
 
@@ -605,6 +605,29 @@ main { position: relative; z-index: 20; }
   display: grid;
   gap: 1rem;
   max-width: 26ch;
+  padding: clamp(1.2rem, 2.6vh, 1.8rem) clamp(1.3rem, 2.4vw, 2rem);
+}
+
+/* The macro chapter ends on the knurled brass ring, which is the brightest
+   thing in the whole film: measured 2.98:1 for the label and 3.89:1 for the
+   note, both below the 4.5 floor. This ground is anchored to the copy's own
+   box (no negative insets — that widened the document on narrow screens) and
+   fades before the frame edge, so the product still reads through it. */
+.macro__copy::before {
+  content: "";
+  position: absolute;
+  inset: -1.6rem -2.2rem;
+  z-index: -1;
+  pointer-events: none;
+  /* A gradient alone could not fade on all four sides: an ellipse leaves the
+     box's own corners partially filled, which shows up as a rectangle. A mask
+     fades the element itself to nothing at every edge, so the ground has no
+     border in any direction while the centre stays dense enough for 4.5:1. */
+  background: rgba(5, 5, 5, 0.86);
+  -webkit-mask-image: radial-gradient(ellipse 108% 122% at 34% 48%,
+    #000 0%, #000 38%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.28) 76%, transparent 92%);
+  mask-image: radial-gradient(ellipse 108% 122% at 34% 48%,
+    #000 0%, #000 38%, rgba(0, 0, 0, 0.72) 58%, rgba(0, 0, 0, 0.28) 76%, transparent 92%);
 }
 
 .macro__note {
@@ -668,8 +691,8 @@ main { position: relative; z-index: 20; }
 .specs__row:nth-child(2) { border-top: 1px solid var(--hair-soft); }
 
 .specs dt {
-  font-size: 0.56rem;
-  letter-spacing: 0.34em;
+  font-size: 0.78rem;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--ink-42);
   flex: 0 0 auto;
@@ -723,7 +746,7 @@ main { position: relative; z-index: 20; }
   color: var(--bone);
 }
 
-.cta__input::placeholder { color: var(--ink-24); letter-spacing: 0.08em; }
+.cta__input::placeholder { color: var(--ink-48); letter-spacing: 0.08em; }
 .cta__input:focus { outline: none; }
 
 .cta__submit {
@@ -735,7 +758,7 @@ main { position: relative; z-index: 20; }
   align-items: center;
   gap: 0.5rem;
   font-family: var(--sans);
-  font-size: 0.58rem;
+  font-size: 0.78rem;
   letter-spacing: 0.34em;
   text-transform: uppercase;
   color: var(--brass);
@@ -751,7 +774,7 @@ main { position: relative; z-index: 20; }
 .cta__status {
   margin: 0;
   min-height: 1.2em;
-  font-size: 0.62rem;
+  font-size: 0.80rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--brass);
@@ -764,10 +787,10 @@ main { position: relative; z-index: 20; }
 .cta__fine {
   margin: 0;
   max-width: 46ch;
-  font-size: 0.6rem;
-  line-height: 2;
-  letter-spacing: 0.06em;
-  color: var(--ink-24);
+  font-size: 0.82rem;
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+  color: var(--ink-42);
 }
 
 .footer {
@@ -778,10 +801,10 @@ main { position: relative; z-index: 20; }
   display: flex;
   justify-content: space-between;
   gap: 2rem;
-  font-size: 0.54rem;
+  font-size: 0.75rem;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--ink-24);
+  color: var(--ink-48);
 }
 
 /* ────────────────────────────── reveal ────────────────────────────── */
@@ -826,7 +849,7 @@ body.is-fallback .macro__copy { z-index: 3; }
 /* ────────────────────────────── responsive ────────────────────────────── */
 @media (max-width: 767px) {
   .hero__title { font-size: clamp(2.6rem, 15vw, 4.4rem); letter-spacing: 0.04em; }
-  .hero__sub { font-size: 0.72rem; line-height: 1.9; }
+  .hero__sub { font-size: 0.85rem; line-height: 1.85; }
   .display { font-size: clamp(2rem, 10vw, 3rem); }
 
   .specs { grid-template-columns: 1fr; }
@@ -834,7 +857,7 @@ body.is-fallback .macro__copy { z-index: 3; }
 
   .callout { transform: scale(0.92); transform-origin: left top; }
   .callout--b, .callout--c { transform-origin: right top; }
-  .callout__text { font-size: 0.52rem; letter-spacing: 0.2em; }
+  .callout__text { font-size: 0.74rem; letter-spacing: 0.2em; }
 
   .explode__caption { bottom: 2.2rem; }
   .hero__sub { max-width: 28ch; }
@@ -842,9 +865,9 @@ body.is-fallback .macro__copy { z-index: 3; }
   /* on a phone the product fills the frame, so the hero copy needs a stronger
      ground than the desktop scrim provides */
   .hero__copy::before {
-    inset: -30% -18%;
-    background: radial-gradient(ellipse 78% 62% at 50% 52%,
-      rgba(5, 5, 5, 0.90) 0%, rgba(5, 5, 5, 0.70) 44%, transparent 80%);
+    inset: 0;
+    background: radial-gradient(ellipse 140% 96% at 50% 52%,
+      rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.74) 42%, rgba(5, 5, 5, 0) 76%);
   }
 
   .callout--a { top: 18%; }
