@@ -32,7 +32,6 @@ async function canvasHash(page) {
     const c = document.getElementById("canvas");
     const ctx = c.getContext("2d");
     const { data } = ctx.getImageData(0, 0, c.width, c.height);
-    // sample sparsely; a full hash of 1920x1080 is slow and unnecessary
     let h = 2166136261;
     for (let i = 0; i < data.length; i += 4096) {
       h ^= data[i];
@@ -42,12 +41,33 @@ async function canvasHash(page) {
   });
 }
 
+/**
+ * Scroll, then wait until the painted frame stops changing.
+ *
+ * A fixed timeout is a guess, and a guess fails exactly when the machine is
+ * busy — which is when CI runs. Waiting on the observable condition (the canvas
+ * hash is stable across two samples) makes the suite deterministic instead of
+ * usually-green.
+ */
 async function scrollTo(page, y) {
   await page.evaluate((target) => {
     if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true });
     else window.scrollTo(0, target);
   }, y);
-  await page.waitForTimeout(900); // let the lerp settle
+
+  let prev = -1;
+  let stable = 0;
+  for (let i = 0; i < 40; i++) {
+    await page.waitForTimeout(90);
+    const h = await canvasHash(page);
+    if (h === prev) {
+      stable++;
+      if (stable >= 2) return;      // two consecutive identical samples
+    } else {
+      stable = 0;
+      prev = h;
+    }
+  }
 }
 
 const browser = await chromium.launch();
